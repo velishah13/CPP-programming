@@ -11,59 +11,48 @@ public:
         this->salary=salary;
         this->target=target;
         this->actual=actual;
-        cout<<"\nbasic salary - "<<salary<<endl;
-        cout<<"target amount - "<<target<<endl;
-        cout<<"actual amount - "<<actual<<endl;
     }
 
-    void calcHra(){
+    float calcHra(){
         hra = 0.4*salary;
-        cout<<"\nHRA is - "<<hra;
+        return hra;
     }
 
-    void calcTa(){
+    float calcTa(){
         ta = 0.1*salary;
-        cout<<"\nTA is - "<<ta;
+        return ta;
     }
 
-    void calcBonus(){
+    float calcBonus(){
         if(target>actual){
             bonus = 0.25*(target-actual);
         }
         else{
             bonus = 0;
         }
-        cout<<"\nbonus is - "<<bonus;
+        return bonus;
     }
 
-    void totalSalary(){
+    float totalSalary(){
         float total = salary + bonus + hra + ta;
-        cout<<"\ntotal salary is - "<<total;
+        return total;
     }
 
 };
 
-class employee{
-public:
+int main(){
     float salary, target, actual;
-    void get(){
+    production p1;
     cout<<"\nenter your basic salary - ";
     cin>>salary;
     cout<<"\neneter your target cost - ";
     cin>>target;
     cout<<"\nenter your actual cost - ";
     cin>>actual;
-    production p1;
     p1.set(salary,target,actual);
-    p1.calcHra();
-    p1.calcTa();
-    p1.calcBonus();
-    p1.totalSalary();
-    }
-};
-
-int main(){
-    employee e1;
-    e1.get();
+    cout<<"\nHRA is - "<<p1.calcHra()<<endl;
+    cout<<"\nTA is - "<<p1.calcTa()<<endl;
+    cout<<"\nbonus is - "<<p1.calcBonus()<<endl;
+    cout<<"\ntotal salary is - "<<p1.totalSalary()<<endl;
     return 0;
 }
