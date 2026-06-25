@@ -2,58 +2,68 @@
 using namespace std;
 #include<string>
 
-class salary{
+class production{
 private:
-    float basic, hra, ta, target, actual, bonus, total;
+    float salary, target, actual, bonus = 0, ta = 0, hra = 0;
 
 public:
-    salary(){
-        basic = 0;
-        hra = 0;
-        ta = 0;
-        target = 0;
-        actual = 0;
-        bonus = 0;
-        total = 0;
+    void set(float salary, float target, float actual){
+        this->salary=salary;
+        this->target=target;
+        this->actual=actual;
+        cout<<"\nbasic salary - "<<salary<<endl;
+        cout<<"target amount - "<<target<<endl;
+        cout<<"actual amount - "<<actual<<endl;
     }
 
-    void details(){
-        cout<<"\nenter your basic salary - ";
-        cin>>basic;
-        cout<<"\neneter your target cost - ";
-        cin>>target;
-        cout<<"\nenter your actual cost - ";
-        cin>>actual;
+    void calcHra(){
+        hra = 0.4*salary;
+        cout<<"\nHRA is - "<<hra;
     }
 
-    void calc(){
-        hra = 0.4*basic;
-        ta = 0.1*basic;
+    void calcTa(){
+        ta = 0.1*salary;
+        cout<<"\nTA is - "<<ta;
+    }
+
+    void calcBonus(){
         if(target>actual){
-            bonus = 0.25*(target - actual);
+            bonus = 0.25*(target-actual);
         }
         else{
             bonus = 0;
         }
-        total = basic + bonus;
+        cout<<"\nbonus is - "<<bonus;
     }
 
-    void display(){
-        cout<<"\nsalary details"<<endl;
-        cout<<"basic salary is - "<<basic<<endl;
-        cout<<"house rent allowance is - "<<hra<<endl;
-        cout<<"travelling allowance is - "<<ta<<endl;
-        cout<<"target cost is - "<<target<<endl;
-        cout<<"actual cost is - "<<actual<<endl;
-        cout<<"bonus is - "<<bonus<<endl;
-        cout<<"total salary is - "<<total<<endl;
+    void totalSalary(){
+        float total = salary + bonus + hra + ta;
+        cout<<"\ntotal salary is - "<<total;
+    }
+
+};
+
+class employee{
+public:
+    float salary, target, actual;
+    void get(){
+    cout<<"\nenter your basic salary - ";
+    cin>>salary;
+    cout<<"\neneter your target cost - ";
+    cin>>target;
+    cout<<"\nenter your actual cost - ";
+    cin>>actual;
+    production p1;
+    p1.set(salary,target,actual);
+    p1.calcHra();
+    p1.calcTa();
+    p1.calcBonus();
+    p1.totalSalary();
     }
 };
 
 int main(){
-    salary s;
-    s.details();
-    s.calc();
-    s.display();
+    employee e1;
+    e1.get();
     return 0;
 }
