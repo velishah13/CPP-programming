@@ -2,7 +2,21 @@
 using namespace std;
 #include<string>
 
-class production_employee{
+class Employee{
+public:
+    float salary, basic_salary = 0;
+
+    void setValue(float salary){
+        this->salary=salary;
+    }
+
+    float calcBasic(){
+        float basic = (salary*0.4) + (salary*0.1) + salary;
+        return basic;
+    }
+};
+
+class production_employee : public Employee {
 private:
     float salary, target, actual, bonus = 0, ta = 0, hra = 0;
 
@@ -13,10 +27,6 @@ public:
         this->actual=actual;
     }
 
-    float calcBasic(){
-        float basic = (salary*0.4) + (salary*0.1) + salary;
-        return basic;
-    }
 
     float calcBonus(){
         if(target>actual){
@@ -35,7 +45,7 @@ public:
 
 };
 
-class sales_employee{
+class sales_employee : public Employee{
 private:
     float salary, target, actual, bonus = 0, ta = 0, hra = 0;
 
@@ -44,11 +54,6 @@ public:
         this->salary=salary;
         this->target=target;
         this->actual=actual;
-    }
-
-    float calcBasic(){
-        float basic = (salary*0.4) + (salary*0.1) + salary;
-        return basic;
     }
 
     float calcBonus(){
@@ -85,6 +90,7 @@ int main(){
             cout<<"\nenter your actual cost - ";
             cin>>actual;
             production_employee p1;
+            p1.setValue(salary);
             p1.set(salary,target,actual);
             cout<<"\nbasic salary is - "<<p1.calcBasic()<<endl;
             cout<<"\nbonus is - "<<p1.calcBonus()<<endl;
@@ -100,6 +106,7 @@ int main(){
             cout<<"\nenter your actual sales - ";
             cin>>actual;
             sales_employee s1;
+            s1.setValue(salary);
             s1.set(salary,target,actual);
             cout<<"\ntotal salary is - "<<s1.totalSalary()<<endl;
     }
