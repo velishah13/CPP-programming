@@ -13,16 +13,6 @@ public:
         this->actual=actual;
     }
 
-    float calcHra(){
-        hra = 0.4*salary;
-        return hra;
-    }
-
-    float calcTa(){
-        ta = 0.1*salary;
-        return ta;
-    }
-
     float calcBonus(){
         if(target>actual){
             bonus = 0.25*(target-actual);
@@ -34,7 +24,7 @@ public:
     }
 
     float totalSalary(){
-        float total = salary + bonus + hra + ta;
+        float total = salary + bonus +  (salary*0.4) + (salary*0.1);
         return total;
     }
 
@@ -50,8 +40,6 @@ int main(){
     cout<<"\nenter your actual cost - ";
     cin>>actual;
     p1.set(salary,target,actual);
-    cout<<"\nHRA is - "<<p1.calcHra()<<endl;
-    cout<<"\nTA is - "<<p1.calcTa()<<endl;
     cout<<"\nbonus is - "<<p1.calcBonus()<<endl;
     cout<<"\ntotal salary is - "<<p1.totalSalary()<<endl;
     return 0;
