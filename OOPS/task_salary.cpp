@@ -18,19 +18,19 @@ public:
 
 class production_employee : public Employee {
 private:
-    float salary, target, actual, bonus = 0, ta = 0, hra = 0;
+    float target_prod, actual_prod, bonus = 0;
 
 public:
-    void set(float salary, float target, float actual){
-        this->salary=salary;
-        this->target=target;
-        this->actual=actual;
+    void set(float salary, float target_prod, float actual_prod){
+        setValue(salary);
+        this->target_prod=target_prod;
+        this->actual_prod=actual_prod;
     }
 
 
     float calcBonus(){
-        if(target>actual){
-            bonus = 0.25*(target-actual);
+        if(target_prod>actual_prod){
+            bonus = 0.25*(target_prod-actual_prod);
         }
         else{
             bonus = 0;
@@ -47,18 +47,18 @@ public:
 
 class sales_employee : public Employee{
 private:
-    float salary, target, actual, bonus = 0, ta = 0, hra = 0;
+    float target_sale, actual_sale, bonus = 0;
 
 public:
-    void set(float salary, float target, float actual){
-        this->salary=salary;
-        this->target=target;
-        this->actual=actual;
+    void set(float salary, float target_sale, float actual_sale){
+        setValue(salary);
+        this->target_sale=target_sale;
+        this->actual_sale=actual_sale;
     }
 
     float calcBonus(){
-        if(actual>target){
-            bonus = 0.10*(actual-target);
+        if(actual_sale>target_sale){
+            bonus = 0.10*(actual_sale-target_sale);
         }
         else{
             bonus = 0;
@@ -79,41 +79,49 @@ int main(){
     float salary, target, actual;
 
     int choice;
-    cout<<"enter choice - 1. production or 2 - employee - ";
-    cin>>choice;
-    if(choice==1){
-            cout<<"\nfor production";
-            cout<<"\nenter your basic salary - ";
-            cin>>salary;
-            cout<<"\neneter your target cost - ";
-            cin>>target;
-            cout<<"\nenter your actual cost - ";
-            cin>>actual;
-            production_employee p1;
-            p1.setValue(salary);
-            p1.set(salary,target,actual);
-            cout<<"\nbasic salary is - "<<p1.calcBasic()<<endl;
-            cout<<"\nbonus is - "<<p1.calcBonus()<<endl;
-            cout<<"\ntotal salary is - "<<p1.totalSalary()<<endl;
+
+    for(int i=0;i<3;i++){
+
+            cout<<"\nenter choice - 1. production or 2 - employee - ";
+            cin>>choice;
+            if(choice==1){
+                    cout<<"\nfor production";
+                    cout<<"\nenter your basic salary - ";
+                    cin>>salary;
+                    cout<<"\neneter your target cost - ";
+                    cin>>target;
+                    cout<<"\nenter your actual cost - ";
+                    cin>>actual;
+                    production_employee p1;
+                    
+                    p1.set(salary,target,actual);
+                    cout<<"\nbasic salary is - "<<p1.calcBasic()<<endl;
+                    cout<<"\nbonus is - "<<p1.calcBonus()<<endl;
+                    cout<<"\ntotal salary is - "<<p1.totalSalary()<<endl;
+            }
+
+            else if(choice==2){
+                    cout<<"\nfor sales";
+                    cout<<"\nenter your basic salary - ";
+                    cin>>salary;
+                    cout<<"\neneter your target sales - ";
+                    cin>>target;
+                    cout<<"\nenter your actual sales - ";
+                    cin>>actual;
+                    sales_employee s1;
+                    
+                    s1.set(salary,target,actual);
+                    cout<<"\ntotal salary is - "<<s1.totalSalary()<<endl;
+            }
+
+            else{
+                cout<<"invalid choice";
+            }
+
+
     }
 
-    else if(choice==2){
-            cout<<"\nfor sales";
-            cout<<"\nenter your basic salary - ";
-            cin>>salary;
-            cout<<"\neneter your target sales - ";
-            cin>>target;
-            cout<<"\nenter your actual sales - ";
-            cin>>actual;
-            sales_employee s1;
-            s1.setValue(salary);
-            s1.set(salary,target,actual);
-            cout<<"\ntotal salary is - "<<s1.totalSalary()<<endl;
-    }
 
-    else{
-        cout<<"invalid choice";
-    }
 
     return 0;
 }
