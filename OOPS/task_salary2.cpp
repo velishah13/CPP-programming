@@ -83,7 +83,7 @@ int main(){
     int choice;
     production_employee p1[3];
     sales_employee s1[3];
-    int emp[3];
+    int choice1[3];
     int prod = 0;
     int sales = 0;
     
@@ -91,7 +91,7 @@ int main(){
 
             cout<<"\nenter choice - 1. production or 2 - employee - ";
             cin>>choice;
-            emp[i] = choice;
+            choice1[i] = choice;
             if(choice==1){
                     cout<<"\nfor production";
                     cout<<"\nenter your basic salary - ";
@@ -121,7 +121,7 @@ int main(){
 
             else{
                 cout<<"invalid choice";
-                emp[i] = 0;
+                choice1[i] = 0;
             }
 
     }
@@ -132,14 +132,12 @@ int main(){
     for(int i=0;i<3;i++){
         cout<<"\ndetails of employee "<<i+1<<endl;
 
-        if(emp[i]==1){
-            cout<<"\nbasic salary is - "<<p1[prod].calcBasic()<<endl;
-            cout<<"\nbonus is - "<<p1[prod].calcBonus()<<endl;
+        if(choice1[i]==1){
             cout<<"\ntotal salary is - "<<p1[prod].totalSalary()<<endl;
             prod++;
         }
 
-        else if(emp[i]==2){
+        else if(choice1[i]==2){
             
             cout<<"\ntotal salary is - "<<s1[sales].totalSalary()<<endl;
             sales++;
