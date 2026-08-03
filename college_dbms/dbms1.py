@@ -87,10 +87,49 @@ while True:
         try:
             with open(text_file,'r') as file:
                 for line in file:
-                    if line.split(',')[0] == roll:
+                    if line.split(',')[0] == update:
                         new = True
                         break
         except:
             pass
 
         if new:
+            name = input('enter new name - ')
+            dept = input('enter new department - ')
+            age = input('enter new age - ')
+            with open(text_file, 'r') as file:
+                lines = file.readlines()
+            with open(text_file, 'w') as file:
+                for line in lines:
+                    if line.split(',')[0] == update:
+                        file.write(f"{update},{name},{dept},{age}\n")
+                    else:
+                        file.write(line)
+            print('record updated!')
+        else:
+            print('roll no does not exist')
+
+    elif choice=='5':
+        delete = input('enter roll number to delete - ')
+        found = False
+        try:
+            with open(text_file,'r') as file:
+                for line in file:
+                    if line.split(',')[0] == delete:
+                        found = True
+                        break
+        except:
+            pass
+
+        if found:
+            with open(text_file, 'r') as file:
+                lines = file.readlines()
+                
+            with open(text_file, 'w') as file:
+                for line in lines:
+                    if line.split(',')[0] != delete:
+                        file.write(line)
+            print('record deleted!')
+        else:
+            print('roll no does not exist')
+

@@ -17,7 +17,7 @@ int main(){
     printf("\nenter number to search - ");
     scanf("%d", &x);
     for(int i=0;i<n;i++){
-        if(arr[x]==arr[i]){
+        if(arr[i]==x){
             a = 1;
             j=i;
             break;
@@ -25,7 +25,7 @@ int main(){
     }
 
     if(a==1){
-        printf("\nnumber found at index %d", j-1);
+        printf("\nnumber found at index %d", j);
     }
 
     else{
