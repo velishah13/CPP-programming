@@ -1,6 +1,3 @@
 
-17,ABC,CSE,20
+17,PQR,ICT,18
 18,XYZ,CSE,19
-
-1,aaa,cse,18
-2,eee,cse,19
